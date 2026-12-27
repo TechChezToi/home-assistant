@@ -34,3 +34,10 @@ La tech qui simplifie la maison. Retrouvez ici les configurations et les fichier
 - [Bouton dashboard](https://www.home-assistant.io/dashboards/button/)
 
 Chaîne indépendante, non affiliée à Home Assistant.
+
+
+## Épisode 02 — Recharge Tesla intelligente
+
+[Guide complet, scripts YAML et 31 tests](02-recharge-tesla/README.md) · [Automatisation](02-recharge-tesla/01-automatisation-recharge.yaml) · [Carte de charge forcée](02-recharge-tesla/02-carte-dashboard.yaml)
+
+Les horaires sont personnalisables. Testé avec Home Assistant Core et des commandes simulées, sans véhicule réel.
