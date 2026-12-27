@@ -1,0 +1,9 @@
+# Dans Outils de développement > Actions, mode YAML.
+# Remplacer les deux entités par les vôtres.
+action: tts.speak
+target:
+  entity_id: tts.exemple_francais
+data:
+  media_player_entity_id: media_player.cuisine
+  message: "Bonjour ! Le test du briefing fonctionne."
+  cache: false

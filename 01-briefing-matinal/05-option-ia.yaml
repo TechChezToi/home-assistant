@@ -1,0 +1,24 @@
+# OPTION FACULTATIVE : dans le script 02, APRÈS les variables meteo_texte et agenda_texte
+# et AVANT la variable message. Remplacer ai_task.exemple par une entité créée.
+# Ici aucune donnée de météo, agenda ou maison n'est envoyée au modèle.
+# Créer le fournisseur AI Task avant d'utiliser cette étape ; coût éventuel selon fournisseur.
+- variables:
+    reformulation: {}
+- action: ai_task.generate_data
+  data:
+    entity_id: ai_task.exemple
+    task_name: "Introduction briefing matinal"
+    instructions: >
+      Rédige une phrase française chaleureuse, très courte, pour commencer la journée.
+      Ne mentionne aucune température, météo, heure, lieu, rendez-vous ou fait.
+      Retourne uniquement la phrase, sans markdown.
+  response_variable: reformulation
+  continue_on_error: true
+- variables:
+    introduction: >-
+      {% set r = reformulation.get('data', '') %}
+      {{ r | trim if r is string and r | trim | length > 0 and r | length <= 120 else 'Bonjour !' }}
+# Puis remplacer uniquement la variable message originale par :
+# - variables:
+#     message: "{{ introduction }} {{ meteo_texte }} {{ agenda_texte }} Bonne journée !"
+# L'introduction IA reste facultative ; le contenu concret est toujours conservé.

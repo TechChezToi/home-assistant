@@ -1,0 +1,93 @@
+# Paramètres > Automatisations et scènes > Scripts > Créer un script.
+# Menu trois points > Modifier en YAML. Remplacer les quatre entités.
+alias: Briefing du matin
+description: "Météo et agenda de la journée, lus dans la cuisine."
+mode: single
+sequence:
+  - variables:
+      meteo: weather.maison
+      calendrier: calendar.agenda
+      lecteur: media_player.cuisine
+      voix: tts.exemple_francais
+      previsions: {}
+      agenda: {}
+      conditions_fr:
+        clear-night: "ciel dégagé"
+        sunny: "soleil"
+        partlycloudy: "éclaircies"
+        cloudy: "ciel couvert"
+        rainy: "pluie"
+        pouring: "forte pluie"
+        snowy: "neige"
+        snowy-rainy: "neige et pluie"
+        fog: "brouillard"
+        windy: "vent"
+        windy-variant: "vent et nuages"
+        lightning: "orage"
+        lightning-rainy: "orage et pluie"
+        hail: "grêle"
+        exceptional: "conditions inhabituelles"
+  - action: weather.get_forecasts
+    target:
+      entity_id: "{{ meteo }}"
+    data:
+      type: daily
+    response_variable: previsions
+    continue_on_error: true
+  - action: calendar.get_events
+    target:
+      entity_id: "{{ calendrier }}"
+    data:
+      start_date_time: "{{ today_at('00:00').isoformat() }}"
+      end_date_time: "{{ (today_at('00:00') + timedelta(days=1)).isoformat() }}"
+    response_variable: agenda
+    continue_on_error: true
+  - variables:
+      meteo_texte: >-
+        {% set lignes = previsions.get(meteo, {}).get('forecast', []) %}
+        {% set ns = namespace(jour=none) %}
+        {% for p in lignes %}
+          {% if p.datetime is defined and as_local(as_datetime(p.datetime)).date() == now().date() and ns.jour is none %}
+            {% set ns.jour = p %}
+          {% endif %}
+        {% endfor %}
+        {% if ns.jour is not none %}
+          {% set condition = conditions_fr.get(ns.jour.get('condition'), 'conditions non précisées') %}
+          {% set unite = state_attr(meteo, 'temperature_unit') %}
+          Aujourd'hui, {{ condition }}{% if ns.jour.get('temperature') is number and unite in ['°C', '°F'] %}, maximum prévu {{ ns.jour.temperature | round(0) | int }} degrés {{ 'Celsius' if unite == '°C' else 'Fahrenheit' }}{% endif %}.
+        {% else %}
+          {% if states(meteo) not in ['unknown', 'unavailable'] %}
+            Prévision du jour indisponible. Actuellement, {{ conditions_fr.get(states(meteo), 'conditions non précisées') }}.
+          {% else %}
+            La météo est indisponible.
+          {% endif %}
+        {% endif %}
+      agenda_texte: >-
+        {% if calendrier not in agenda %}
+          L'agenda est indisponible.
+        {% else %}
+          {% set events = agenda.get(calendrier, {}).get('events', []) %}
+          {% if events | length == 0 %}
+            Aucun rendez-vous prévu aujourd'hui.
+          {% else %}
+            {{ events | length }} événement{{ 's' if events | length > 1 else '' }} aujourd'hui.
+            {% for event in events[:3] %}
+              {% if event.start | length == 10 %}
+                Toute la journée :
+              {% else %}
+                À {{ as_local(as_datetime(event.start)).strftime('%H h %M') }} :
+              {% endif %}
+              {{ event.summary | default('Événement', true) }}.
+            {% endfor %}
+            {% if events | length > 3 %}Pour les autres, consulte ton agenda.{% endif %}
+          {% endif %}
+        {% endif %}
+  - variables:
+      message: "Bonjour ! {{ meteo_texte }} {{ agenda_texte }} Bonne journée !"
+  - action: tts.speak
+    target:
+      entity_id: "{{ voix }}"
+    data:
+      media_player_entity_id: "{{ lecteur }}"
+      message: "{{ message }}"
+      cache: false

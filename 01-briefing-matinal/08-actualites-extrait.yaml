@@ -1,0 +1,23 @@
+# Ajouter cette action juste AVANT tts.speak dans le script 02 ou 06.
+# Elle ajoute les actualités au message existant, y compris si l'IA est activée.
+# Le texte RSS n'est pas envoyé à l'IA, ni interprété comme une commande.
+- variables:
+    actualites_texte: >-
+      {% set articles = state_attr('sensor.briefing_actualites', 'articles') or [] %}
+      {% set maintenant = as_timestamp(now()) %}
+      {% set ns = namespace(titres=[]) %}
+      {% for a in articles if maintenant - 86400 <= a.ts <= maintenant %}
+        {% if ns.titres | length < 3 %}
+          {% set ns.titres = ns.titres + [a.title] %}
+        {% endif %}
+      {% endfor %}
+      {% if ns.titres %}
+        Voici les titres récents du flux Le Monde :
+        {% for titre in ns.titres %}{{ titre }}. {% endfor %}
+      {% else %}
+        Aucun titre récent disponible dans le flux d'actualités.
+      {% endif %}
+- variables:
+    message: >-
+      {% set base = message | trim %}
+      {{ base[:-15] | trim if base.endswith("Bonne journée !") else base }} {{ actualites_texte }} Bonne journée !

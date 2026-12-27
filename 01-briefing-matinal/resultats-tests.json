@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "nominal",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. 1 événement aujourd'hui. À 09 h 30 : Rendez-vous de démonstration. Bonne journée !",
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "empty",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Bonne journée !",
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "weather_error",
+    "message": "Bonjour ! Prévision du jour indisponible. Actuellement, pluie. 1 événement aujourd'hui. À 09 h 30 : Rendez-vous de démonstration. Bonne journée !",
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "calendar_error",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. L'agenda est indisponible. Bonne journée !",
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "all_day",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. 1 événement aujourd'hui. Toute la journée : Journée fictive. Bonne journée !",
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "ai_off",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Bonne journée !",
+    "ai_calls": 0,
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "ai_ok",
+    "message": "Bonjour, pluie et huit degrés au maximum aujourd'hui, et aucun rendez-vous. Bonne journée !",
+    "ai_calls": 1,
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "ai_error",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Bonne journée !",
+    "ai_calls": 1,
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "ai_invalid",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Bonne journée !",
+    "ai_calls": 1,
+    "tts_target": "media_player.cuisine"
+  },
+  {
+    "scenario": "automation_07h30_simulee",
+    "entity": "automation.briefing_matinal_a_7_h_30",
+    "script_calls": 1
+  }
+]

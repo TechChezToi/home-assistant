@@ -1,0 +1,8 @@
+# Modifier un tableau de bord > Ajouter une carte > Manuel.
+# Remplacer l'identifiant du script si nécessaire.
+type: button
+name: Écouter le briefing
+icon: mdi:weather-sunset-up
+tap_action:
+  action: perform-action
+  perform_action: script.briefing_du_matin

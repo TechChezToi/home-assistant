@@ -1,0 +1,33 @@
+# Ajouter à configuration.yaml (fusionner sous template: si cette clé existe déjà).
+# Installer Feedreader par Paramètres > Appareils et services, puis saisir
+# l'URL de flux. Le Monde : usage privé uniquement, pas de redistribution.
+# Source modifiable : remplacer exactement la valeur de feed_url ci-dessous.
+template:
+  - triggers:
+      - trigger: event
+        event_type: feedreader
+        event_data:
+          feed_url: "https://www.lemonde.fr/rss/une.xml"
+    sensor:
+      - name: "Briefing actualités"
+        unique_id: briefing_actualites_rss
+        default_entity_id: sensor.briefing_actualites
+        state: "{{ now().isoformat() }}"
+        attributes:
+          articles: >-
+            {% set ancien = this.attributes.get('articles', []) if this is defined and this is not none else [] %}
+            {% set d = trigger.event.data %}
+            {% set titre = d.get('title', '') | string | striptags | trim %}
+            {% set lien = d.get('link', '') | string | trim %}
+            {% set p = d.get('published_parsed') or d.get('updated_parsed') or [] %}
+            {% set stamp = as_timestamp('%04d-%02d-%02dT%02d:%02d:%02d+00:00' | format(p[0],p[1],p[2],p[3],p[4],p[5]), 0) if p is sequence and p | length >= 6 else 0 %}
+            {% set instant = as_timestamp(now()) %}
+            {% if titre and lien and 0 < stamp <= instant %}
+              {% set ns = namespace(items=[{'title': titre, 'link': lien, 'ts': stamp}]) %}
+              {% for a in ancien if a.link != lien and a.title != titre %}
+                {% set ns.items = ns.items + [a] %}
+              {% endfor %}
+              {{ (ns.items | sort(attribute='ts', reverse=true))[:10] }}
+            {% else %}
+              {{ ancien }}
+            {% endif %}

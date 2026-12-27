@@ -1,0 +1,42 @@
+[
+  {
+    "scenario": "nominal",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Voici les titres récents du flux Le Monde : Exemple C : culture. Exemple B : économie. Exemple A : transports. Bonne journée !",
+    "rss_entries": 3
+  },
+  {
+    "scenario": "stale",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Aucun titre récent disponible dans le flux d'actualités. Bonne journée !",
+    "rss_entries": 1
+  },
+  {
+    "scenario": "missing_date",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Aucun titre récent disponible dans le flux d'actualités. Bonne journée !",
+    "rss_entries": 1
+  },
+  {
+    "scenario": "duplicate",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Voici les titres récents du flux Le Monde : Exemple C : culture. Exemple B : économie. Exemple A : transports. Bonne journée !",
+    "rss_entries": 4
+  },
+  {
+    "scenario": "other_feed",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Aucun titre récent disponible dans le flux d'actualités. Bonne journée !",
+    "rss_entries": 1
+  },
+  {
+    "scenario": "future",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Aucun titre récent disponible dans le flux d'actualités. Bonne journée !",
+    "rss_entries": 1
+  },
+  {
+    "scenario": "four_entries",
+    "message": "Bonjour ! Aujourd'hui, pluie, maximum prévu 8 degrés Celsius. Aucun rendez-vous prévu aujourd'hui. Voici les titres récents du flux Le Monde : Exemple D : sciences. Exemple C : culture. Exemple B : économie. Bonne journée !",
+    "rss_entries": 4
+  },
+  {
+    "scenario": "ai",
+    "message": "Bonjour, briefing de test. Voici les titres récents du flux Le Monde : Exemple C : culture. Exemple B : économie. Exemple A : transports. Bonne journée !",
+    "rss_entries": 3
+  }
+]

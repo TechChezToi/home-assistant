@@ -1,0 +1,11 @@
+# Paramètres > Automatisations et scènes > Créer une automatisation.
+# Modifier en YAML. Vérifier l'identifiant du script créé au préalable.
+alias: Briefing matinal à 7 h 30
+description: "Déclenchement quotidien à heure fixe."
+triggers:
+  - trigger: time
+    at: "07:30:00"
+conditions: []
+actions:
+  - action: script.briefing_du_matin
+mode: single
