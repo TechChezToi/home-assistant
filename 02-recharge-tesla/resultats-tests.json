@@ -1,0 +1,321 @@
+[
+  {
+    "scenario": "petite_avant_hsc",
+    "heure": "01:45",
+    "battery": 65,
+    "target": 75,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "petite_debut_hsc",
+    "heure": "02:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "on"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "six_heures_trop_tot",
+    "heure": "00:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "six_heures_depart_01h",
+    "heure": "01:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "on"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "onze_heures_depart_23h",
+    "heure": "23:00",
+    "battery": 25,
+    "target": 80,
+    "action": [
+      "on"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "arret_07h",
+    "heure": "07:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "arret_heures_pleines",
+    "heure": "11:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "charge_native_precoce",
+    "heure": "23:30",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "session_deja_engagee",
+    "heure": "01:30",
+    "battery": 68,
+    "target": 75,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "cible_atteinte",
+    "heure": "05:30",
+    "battery": 75,
+    "target": 75,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "cible_deja_atteinte",
+    "heure": "05:30",
+    "battery": 75,
+    "target": 75,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "hors_domicile",
+    "heure": "02:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "force_hors_domicile",
+    "heure": "11:00",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "cable_absent",
+    "heure": "02:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "force_domicile",
+    "heure": "11:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "on"
+    ],
+    "force_after": "on",
+    "result": "ok"
+  },
+  {
+    "scenario": "force_deja_en_cours",
+    "heure": "11:00",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "on",
+    "result": "ok"
+  },
+  {
+    "scenario": "force_cible_atteinte",
+    "heure": "11:00",
+    "battery": 80,
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "niveau_inconnu",
+    "heure": "02:30",
+    "battery": "unavailable",
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "position_inconnue",
+    "heure": "02:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "switch_indisponible",
+    "heure": "02:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "vitesse_invalide",
+    "heure": "02:30",
+    "battery": 50,
+    "target": 80,
+    "action": [],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "niveau_inconnu_hors_hc",
+    "heure": "10:00",
+    "battery": "unavailable",
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "force_annulee_hors_hc",
+    "heure": "11:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "sans_super",
+    "heure": "23:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "on"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "heure_ete_fin_hc",
+    "heure": "07:00",
+    "battery": 50,
+    "target": 80,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok"
+  },
+  {
+    "scenario": "declenchement_02h",
+    "heure": "02:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "on"
+    ],
+    "force_after": "off",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  },
+  {
+    "scenario": "declenchement_07h",
+    "heure": "07:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  },
+  {
+    "scenario": "activation_forcee",
+    "heure": "11:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "on"
+    ],
+    "force_after": "on",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  },
+  {
+    "scenario": "debranchement",
+    "heure": "11:00",
+    "battery": 65,
+    "target": 75,
+    "action": [],
+    "force_after": "off",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  },
+  {
+    "scenario": "redemarrage_force",
+    "heure": "11:00",
+    "battery": 65,
+    "target": 75,
+    "action": [
+      "off"
+    ],
+    "force_after": "off",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  },
+  {
+    "scenario": "tarif_invalide",
+    "heure": "11:00",
+    "battery": 65,
+    "target": 75,
+    "action": [],
+    "force_after": "off",
+    "result": "ok",
+    "test": "déclencheur réel ou tarif invalide"
+  }
+]

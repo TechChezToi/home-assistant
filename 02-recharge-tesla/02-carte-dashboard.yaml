@@ -1,0 +1,16 @@
+type: entities
+title: Recharge Tesla
+show_header_toggle: false
+entities:
+  - entity: sensor.tesla_exemple_batterie
+    name: Batterie actuelle
+  - entity: number.tesla_exemple_limite
+    name: Limite Tesla
+  - entity: binary_sensor.tesla_exemple_cable
+    name: Câble branché
+  - entity: input_number.tesla_vitesse_points_heure
+    name: Vitesse estimée (points/h)
+  - entity: input_boolean.tesla_recharge_forcee
+    name: Recharge forcée (peut coûter plus cher)
+  - entity: input_boolean.tesla_session_auto
+    name: Session automatique
