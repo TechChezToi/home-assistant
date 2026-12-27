@@ -1,0 +1,7 @@
+.venv/
+.ha-venv/
+__pycache__/
+.pytest_cache/
+.env
+secrets.yaml
+*.log
