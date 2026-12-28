@@ -1,0 +1,2 @@
+PASS: 10 YAML parsed; English weather/calendar/news/Jinja cases; ordering, 24-hour freshness, no duplicate ending, consent defaults, AI/news isolation, script targets. No live HA engine or speaker tested.
+PASS: RSS cache timestamp, order, dedup/retention, missing/future dates; optional AI fallback and maximum output.

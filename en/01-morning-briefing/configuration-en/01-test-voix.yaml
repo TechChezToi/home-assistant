@@ -1,0 +1,8 @@
+# English edition. Example entity IDs: replace with your own; see README.
+action: tts.speak
+target:
+  entity_id: tts.example_english
+data:
+  media_player_entity_id: media_player.cuisine
+  message: "Good morning! The briefing test is working."
+  cache: false

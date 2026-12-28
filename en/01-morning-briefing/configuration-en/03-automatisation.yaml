@@ -1,0 +1,10 @@
+# English edition. Example entity IDs: replace with your own; see README.
+alias: Morning briefing at 7:30
+description: "Daily trigger at a fixed time."
+triggers:
+  - trigger: time
+    at: "07:30:00"
+conditions: []
+actions:
+  - action: script.morning_briefing
+mode: single

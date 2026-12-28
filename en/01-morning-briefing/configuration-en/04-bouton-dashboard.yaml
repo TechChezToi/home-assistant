@@ -1,0 +1,7 @@
+# English edition. Example entity IDs: replace with your own; see README.
+type: button
+name: Listen to the briefing
+icon: mdi:weather-sunset-up
+tap_action:
+  action: perform-action
+  perform_action: script.morning_briefing

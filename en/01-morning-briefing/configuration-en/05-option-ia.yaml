@@ -1,0 +1,17 @@
+# English edition. Example entity IDs: replace with your own; see README.
+- variables:
+    reformulation: {}
+- action: ai_task.generate_data
+  data:
+    entity_id: ai_task.exemple
+    task_name: "Morning briefing introduction"
+    instructions: >
+      Write one very short, warm English sentence to start the day.
+      Do not mention any temperature, weather, time, place, appointment, or fact.
+      Return only the sentence, without Markdown.
+  response_variable: reformulation
+  continue_on_error: true
+- variables:
+    introduction: >-
+      {% set r = reformulation.get('data', '') %}
+      {{ r | trim if r is string and r | trim | length > 0 and r | length <= 120 else 'Good morning!' }}

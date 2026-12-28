@@ -1,0 +1,46 @@
+# HomeTech Unpacked — Build your own morning briefing in Home Assistant
+
+**English edition for HomeTech Unpacked.** The shared code repository remains `TechChezToi/home-assistant`; original French source material and the French channel remain unchanged. The original French configuration and its Home Assistant engine test results are preserved unchanged in [01-briefing-matinal](../../01-briefing-matinal/). The `configuration-en/` copies use the same service calls, conditions, cache algorithm and safeguards, with English spoken strings, the example TTS entity and script/button aliases localized. French variable and file identifiers are deliberately retained for comparison with the original tutorial. The English adaptation is separately checked by `tests/test_english_templates.py` without accessing a live Home Assistant installation. Read the notes before copying anything.
+
+## What you build
+A reusable, deterministic announcement of today's weather, local calendar events and up to three recent RSS headlines. Play it on a speaker at 07:30 automatically or using a dashboard button. Optional AI rewriting is disabled by default; no language model is required for the base project. All example data is fictional; no house, account or device is exposed. The narrator is separate from the voice you install at home.
+
+## Prerequisites and setup
+1. A recent Home Assistant installation; a weather entity that supports `weather.get_forecasts` with `type: daily`; a calendar; a compatible `media_player`; and an English text-to-speech entity. Add Met.no (`Settings → Devices & services`) if needed. Create a test calendar with **Local Calendar** and a fictional appointment. For Home Assistant OS, Piper is a local TTS option: start the app and add/select its discovered Wyoming Protocol integration. Cloud providers may incur charges.
+2. In **Developer tools → States**, find four *actual entity IDs*. The example names `weather.maison`, `calendar.agenda`, `media_player.cuisine` and `tts.example_english` are placeholders. Keep the four variables in the scripts and replace their values with your own IDs. Do not copy example IDs unmodified.
+3. Test the speaker before anything else: open **Developer tools → Actions → YAML mode**; paste `configuration-en/01-test-voix.yaml`, adapting the TTS and speaker entity IDs. Click Perform action. Check the speaker volume, entity availability and the Home Assistant server URL reachable by the speaker if the test fails.
+4. Open **Settings → Automations & scenes → Scripts**. Create a script; three-dot menu → Edit in YAML. Paste `02-script-briefing.yaml`. Adapt the four variables. Save as **Morning briefing**. Check your actual identifier in Home Assistant; the example `script.morning_briefing` must match the automation and button. Run manually and inspect the trace before activating automation. The message distinguishes a missing calendar from an empty calendar, uses the local calendar day, reports the weather when available, and limits detailed appointments to three.
+5. Create the automation with `03-automatisation.yaml` under Automations & scenes → Automations, changing the script ID if necessary. Check local time zone. Fixed 07:30 does not actually detect waking; a true sleep-mode trigger is a possible future upgrade. Avoid triggering twice.
+6. Add a Manual dashboard card containing `04-bouton-dashboard.yaml` (same script ID). It calls the script without duplicating its logic. Save and test.
+
+## Add RSS news (without AI)
+1. Choose a feed from a provider that permits your intended use. The original demonstration applies Le Monde's French public RSS endpoint `https://www.lemonde.fr/rss/une.xml` for personal use only; it is **only a sample URL**. Do not redistribute that publisher's titles or content publicly or commercially. Choose an English-language RSS/Atom source for English news, check its usage conditions, timestamp availability and Feedreader compatibility. The examples on screen and in the test fixtures are fictional and no real news article is included. The original source responded HTTP 200 on 27 December 2026; no guarantee it remains available.
+2. Add **Feedreader** under Settings → Devices & services; enter your selected RSS URL. In `07-cache-actualites.yaml`, replace the exact `feed_url` with the same URL. This file is a *configuration fragment*, not a script: merge the list under the existing `template:` key in `configuration.yaml` or your package. Back up your config first and don't overwrite existing templates. Check configuration and reload template entities (or restart if needed). Install/enable Feedreader after the sensor if possible; wait for its polling, approximately hourly. Previously emitted events may not arrive immediately.
+3. Under Developer tools → States, find `sensor.briefing_actualites`. Check its `articles` attribute. If the entity ID differs, adapt `08`, `09`, and `10` consistently. The cache keeps up to ten entries, deduplicates titles and URLs, sorts newest first and rejects missing/future dates. The script reads only three items from the last 24 hours; receipt time isn't publication time. Empty/stale feed: the remainder of the briefing still plays and says no recent headlines are available. The selected feed and chronological ordering don't necessarily identify the day's most important news. Trigger-based template sensor attribute restoration after restart is documented but isn't tested here.
+4. Replace your original script content with `09-script-briefing-actualites.yaml`, adapting the entities and keeping the same script entity ID. `08-actualites-extrait.yaml` illustrates the standalone fragment; prefer the complete file 09. It reads RSS content as data, not instructions. The automation and button do not change.
+5. Manually test nominal, empty calendar, unavailable weather, unavailable calendar, old/undated/future/other-feed entries, duplicate titles, four entries capped at three and audible playback. Use a disposable test configuration before production.
+
+## Optional AI rewriting
+`05-option-ia.yaml` illustrates an introductory phrase with no private weather/calendar facts. `06-script-briefing-ia.yaml` replaces file 02 with a complete optional rewrite of the prepared weather/calendar facts; `10-script-briefing-ia-actualites.yaml` includes news too. Choose one complete version, not all scripts together. `autoriser_partage_ia: false` is deliberately off by default. Change it only after selecting a provider and confirming that sending your weather and up to three appointment titles and times is acceptable. A cloud TTS also receives the final message; choose a local voice or non-sensitive calendar if privacy matters. `agent_ia: ai_task.exemple` is a placeholder; configure a suitable AI Task (OpenAI, Gemini, Ollama or another compatible provider) and use your actual entity. Empty/failed/overlong responses fall back to deterministic text. An AI can still get a fact wrong. For critical alerts, retain the deterministic logic. RSS titles are appended after rewriting and are **never sent to the AI task**. No tools for controlling your home are provided to the model.
+
+## Validation
+Original FR source: 18 tests (10 original, 8 RSS) passed on Home Assistant Core 2026.12.3 with simulated services, not the physical installation. Original fixtures, exact original YAML and results are in [01-briefing-matinal](../../01-briefing-matinal/), including the original test runtime instructions. The English-specific checks use Jinja templates with synthetic states/events and YAML structural assertions, not a live Home Assistant engine. Run `python3 tests/test_english_templates.py` where Python, PyYAML and Jinja2 are installed. The original French files should not be overwritten. No production changes, paid services or actual news publication were performed.
+
+## Official sources
+- https://demo.home-assistant.io/ (original real UI demo captures)
+- https://www.home-assistant.io/blog/2026/12/02/release-202612/ (official generic Add device or integration screenshot used in RSS explanation)
+- https://www.home-assistant.io/integrations/met/
+- https://www.home-assistant.io/integrations/local_calendar/
+- https://www.home-assistant.io/integrations/tts/
+- https://www.home-assistant.io/integrations/wyoming/
+- https://www.home-assistant.io/actions/tts.speak/
+- https://www.home-assistant.io/actions/weather.get_forecasts/
+- https://www.home-assistant.io/actions/calendar.get_events/
+- https://www.home-assistant.io/integrations/feedreader/
+- https://www.home-assistant.io/integrations/template/
+- https://www.home-assistant.io/integrations/ai_task/
+- https://www.home-assistant.io/dashboards/button/
+- https://www.home-assistant.io/docs/automation/yaml/
+- https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html (sample source usage terms)
+
+Independent tutorial, not affiliated with Home Assistant or the publisher. AI-generated fictional kitchen image and synthetic narration. Actual Home Assistant demo captures are retained without relabelling or inventing interface elements. English examples in the slides are rendered directly from the localized YAML; do not confuse these with interface screenshots.

@@ -1,0 +1,112 @@
+# English edition. Example entity IDs: replace with your own; see README.
+alias: Morning briefing
+description: "Daily weather and calendar, read in the kitchen."
+mode: single
+sequence:
+  - variables:
+      meteo: weather.maison
+      calendrier: calendar.agenda
+      lecteur: media_player.cuisine
+      voix: tts.example_english
+      previsions: {}
+      agenda: {}
+      conditions_fr:
+        clear-night: "clear skies"
+        sunny: "sunny"
+        partlycloudy: "partly cloudy"
+        cloudy: "overcast"
+        rainy: "rain"
+        pouring: "heavy rain"
+        snowy: "snow"
+        snowy-rainy: "snow and rain"
+        fog: "fog"
+        windy: "wind"
+        windy-variant: "wind and clouds"
+        lightning: "thunderstorms"
+        lightning-rainy: "thunderstorms and rain"
+        hail: "hail"
+        exceptional: "unusual conditions"
+  - action: weather.get_forecasts
+    target:
+      entity_id: "{{ meteo }}"
+    data:
+      type: daily
+    response_variable: previsions
+    continue_on_error: true
+  - action: calendar.get_events
+    target:
+      entity_id: "{{ calendrier }}"
+    data:
+      start_date_time: "{{ today_at('00:00').isoformat() }}"
+      end_date_time: "{{ (today_at('00:00') + timedelta(days=1)).isoformat() }}"
+    response_variable: agenda
+    continue_on_error: true
+  - variables:
+      meteo_texte: >-
+        {% set lignes = previsions.get(meteo, {}).get('forecast', []) %}
+        {% set ns = namespace(jour=none) %}
+        {% for p in lignes %}
+          {% if p.datetime is defined and as_local(as_datetime(p.datetime)).date() == now().date() and ns.jour is none %}
+            {% set ns.jour = p %}
+          {% endif %}
+        {% endfor %}
+        {% if ns.jour is not none %}
+          {% set condition = conditions_fr.get(ns.jour.get('condition'), 'unspecified conditions') %}
+          {% set unite = state_attr(meteo, 'temperature_unit') %}
+          Today, {{ condition }}{% if ns.jour.get('temperature') is number and unite in ['°C', '°F'] %}, forecast high of {{ ns.jour.temperature | round(0) | int }} degrees {{ 'Celsius' if unite == '°C' else 'Fahrenheit' }}{% endif %}.
+        {% else %}
+          {% if states(meteo) not in ['unknown', 'unavailable'] %}
+            Daily forecast unavailable. Currently, {{ conditions_fr.get(states(meteo), 'unspecified conditions') }}.
+          {% else %}
+            Weather is unavailable.
+          {% endif %}
+        {% endif %}
+      agenda_texte: >-
+        {% if calendrier not in agenda %}
+          The calendar is unavailable.
+        {% else %}
+          {% set events = agenda.get(calendrier, {}).get('events', []) %}
+          {% if events | length == 0 %}
+            No appointments today.
+          {% else %}
+            {{ events | length }} event{{ 's' if events | length > 1 else '' }} today.
+            {% for event in events[:3] %}
+              {% if event.start | length == 10 %}
+                All day:
+              {% else %}
+                At {{ as_local(as_datetime(event.start)).strftime('%H:%M') }}:
+              {% endif %}
+              {{ event.summary | default('Event', true) }}.
+            {% endfor %}
+            {% if events | length > 3 %}Check your calendar for the remaining events.{% endif %}
+          {% endif %}
+        {% endif %}
+  - variables:
+      message: "Good morning! {{ meteo_texte }} {{ agenda_texte }} Have a great day!"
+  - variables:
+      actualites_texte: >-
+        {% set articles = state_attr('sensor.briefing_actualites', 'articles') or [] %}
+        {% set maintenant = as_timestamp(now()) %}
+        {% set ns = namespace(titres=[]) %}
+        {% for a in articles if maintenant - 86400 <= a.ts <= maintenant %}
+          {% if ns.titres | length < 3 %}
+            {% set ns.titres = ns.titres + [a.title] %}
+          {% endif %}
+        {% endfor %}
+        {% if ns.titres %}
+          Here are the latest headlines from your selected feed:
+          {% for titre in ns.titres %}{{ titre }}. {% endfor %}
+        {% else %}
+          No recent headlines are available in the news feed.
+        {% endif %}
+  - variables:
+      message: >-
+        {% set base = message | trim %}
+        {{ base[:-("Have a great day!" | length)] | trim if base.endswith("Have a great day!") else base }} {{ actualites_texte }} Have a great day!
+  - action: tts.speak
+    target:
+      entity_id: "{{ voix }}"
+    data:
+      media_player_entity_id: "{{ lecteur }}"
+      message: "{{ message }}"
+      cache: false

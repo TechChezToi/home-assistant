@@ -1,0 +1,21 @@
+# English edition. Example entity IDs: replace with your own; see README.
+- variables:
+    actualites_texte: >-
+      {% set articles = state_attr('sensor.briefing_actualites', 'articles') or [] %}
+      {% set maintenant = as_timestamp(now()) %}
+      {% set ns = namespace(titres=[]) %}
+      {% for a in articles if maintenant - 86400 <= a.ts <= maintenant %}
+        {% if ns.titres | length < 3 %}
+          {% set ns.titres = ns.titres + [a.title] %}
+        {% endif %}
+      {% endfor %}
+      {% if ns.titres %}
+        Here are the latest headlines from your selected feed:
+        {% for titre in ns.titres %}{{ titre }}. {% endfor %}
+      {% else %}
+        No recent headlines are available in the news feed.
+      {% endif %}
+- variables:
+    message: >-
+      {% set base = message | trim %}
+      {{ base[:-("Have a great day!" | length)] | trim if base.endswith("Have a great day!") else base }} {{ actualites_texte }} Have a great day!
