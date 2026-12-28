@@ -1,0 +1,18 @@
+# Configuration de laboratoire uniquement. Ne PAS mélanger avec les entités réelles.
+# Les capteurs et le commutateur sont simulés par les tests.
+# Créer les trois helpers réels via Paramètres > Appareils et services > Entrées.
+input_boolean:
+  tesla_recharge_forcee:
+    name: Tesla Recharge forcée
+    initial: false
+  tesla_session_auto:
+    name: Tesla session auto
+    initial: false
+input_number:
+  tesla_vitesse_points_heure:
+    name: Tesla vitesse estimée
+    min: 0.1
+    max: 30
+    step: 0.1
+    unit_of_measurement: "points/h"
+    initial: 5

@@ -1,0 +1,217 @@
+alias: Tesla — recharge intelligente à domicile
+description: >-
+  Plage nocturne contiguë. Priorité aux super heures creuses si activées.
+  Aucune modification du courant ni de la limite Tesla. Entités fictives à adapter.
+  Tester sur des entités de démonstration avant toute commande réelle.
+mode: queued
+max: 10
+trace:
+  stored_traces: 30
+triggers:
+  - trigger: time_pattern
+    minutes: "/5"
+    id: controle
+  - trigger: time
+    at: "23:00:00"
+    id: debut_hc
+  - trigger: time
+    at: "02:00:00"
+    id: debut_hsc
+  - trigger: time
+    at: "07:00:00"
+    id: fin_hc
+  - trigger: state
+    entity_id:
+      - binary_sensor.tesla_exemple_cable
+      - device_tracker.tesla_exemple
+      - switch.tesla_exemple_charge
+      - sensor.tesla_exemple_batterie
+      - number.tesla_exemple_limite
+      - input_number.tesla_vitesse_points_heure
+      - input_boolean.tesla_recharge_forcee
+    id: changement
+  - trigger: homeassistant
+    event: start
+    id: redemarrage
+variables:
+  # Modifier ces quatre heures ET les déclencheurs horaires ci-dessus.
+  # HC : début le soir, fin le matin. HSC : créneau compris après minuit.
+  hc_debut: "23:00"
+  hc_fin: "07:00"
+  super_debut: "02:00"
+  super_fin: "06:00"
+  priorite_super: true
+  batterie: "{{ states('sensor.tesla_exemple_batterie') | float(-1) }}"
+  cible: "{{ states('number.tesla_exemple_limite') | float(-1) }}"
+  vitesse: "{{ states('input_number.tesla_vitesse_points_heure') | float(-1) }}"
+  # Calcul en secondes écoulées pour les nuits de changement d'heure.
+  debut_nuit: >-
+    {% set j = 1 if now() < today_at(hc_fin) else 0 %}
+    {{ as_timestamp(today_at(hc_debut) - timedelta(days=j)) }}
+  fin_nuit: >-
+    {% set j = 0 if now() < today_at(hc_fin) else 1 %}
+    {{ as_timestamp(today_at(hc_fin) + timedelta(days=j)) }}
+  debut_super: >-
+    {% set j = 0 if now() < today_at(hc_fin) else 1 %}
+    {{ as_timestamp(today_at(super_debut) + timedelta(days=j)) }}
+  fin_super: >-
+    {% set j = 0 if now() < today_at(hc_fin) else 1 %}
+    {{ as_timestamp(today_at(super_fin) + timedelta(days=j)) }}
+  tarif_valide: >-
+    {{ hc_debut > hc_fin and
+       (not priorite_super or
+       (super_debut < super_fin and super_fin <= hc_fin and
+        debut_nuit <= debut_super < fin_super <= fin_nuit)) }}
+  donnees_valides: "{{ batterie >= 0 and batterie <= 100 and cible >= 0 and cible <= 100 and 0 < vitesse <= 100 }}"
+  minutes_necessaires: >-
+    {{ ([0, ((cible-batterie)*60/vitesse)|round(0,'ceil')|int]|max)
+       if donnees_valides else 0 }}
+  depart_prevu: >-
+    {{ [debut_nuit, [debut_super if priorite_super else debut_nuit,
+        fin_nuit - minutes_necessaires*60] | min] | max }}
+  maintenant: "{{ as_timestamp(now()) }}"
+actions:
+  # Un mode forcé ne survit pas à un redémarrage.
+  - if:
+      - condition: trigger
+        id: redemarrage
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+            - input_boolean.tesla_recharge_forcee
+            - input_boolean.tesla_session_auto
+  # Ni démarrage ni arrêt à distance si la voiture n'est pas confirmée à domicile.
+  - if:
+      - condition: not
+        conditions:
+          - condition: and
+            conditions:
+              - condition: state
+                entity_id: device_tracker.tesla_exemple
+                state: home
+              - condition: state
+                entity_id: binary_sensor.tesla_exemple_cable
+                state: "on"
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+            - input_boolean.tesla_recharge_forcee
+            - input_boolean.tesla_session_auto
+      - stop: "Voiture non confirmée à domicile ou câble non confirmé."
+  # Une heure mal paramétrée ou un switch indisponible : aucune commande au véhicule.
+  - if:
+      - condition: template
+        value_template: "{{ not tarif_valide or not states('switch.tesla_exemple_charge') in ['on','off'] }}"
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tesla_recharge_forcee
+      - stop: "Tarif invalide ou commande indisponible."
+  # En mode forcé, la limite de recharge Tesla reste active.
+  - if:
+      - condition: state
+        entity_id: input_boolean.tesla_recharge_forcee
+        state: "on"
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tesla_session_auto
+      - if:
+          - condition: template
+            value_template: "{{ donnees_valides and batterie < cible }}"
+        then:
+          - if:
+              - condition: state
+                entity_id: switch.tesla_exemple_charge
+                state: "off"
+            then:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.tesla_exemple_charge
+          - stop: "Dérogation forcée active ; pilotage tarifaire suspendu."
+        else:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.tesla_recharge_forcee
+          # Poursuivre les règles normales en cas de cible atteinte/donnée invalide.
+  # Hors heures creuses, arrêt (même si le niveau de batterie est inconnu).
+  - if:
+      - condition: template
+        value_template: "{{ not (debut_nuit <= maintenant < fin_nuit) }}"
+    then:
+      - if:
+          - condition: state
+            entity_id: switch.tesla_exemple_charge
+            state: "on"
+        then:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.tesla_exemple_charge
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tesla_session_auto
+      - stop: "Hors heures creuses : aucune recharge automatique."
+  - if:
+      - condition: template
+        value_template: "{{ not donnees_valides }}"
+    then:
+      - stop: "État ou vitesse invalide : pas de nouveau démarrage."
+  - if:
+      - condition: template
+        value_template: "{{ batterie >= cible }}"
+    then:
+      - if:
+          - condition: state
+            entity_id: switch.tesla_exemple_charge
+            state: "on"
+        then:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.tesla_exemple_charge
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.tesla_session_auto
+      - stop: "Cible Tesla atteinte."
+  # Une session automatique déjà engagée ne se coupe pas si le recalcul avance l'heure.
+  - if:
+      - condition: state
+        entity_id: input_boolean.tesla_session_auto
+        state: "on"
+      - condition: state
+        entity_id: switch.tesla_exemple_charge
+        state: "on"
+    then:
+      - stop: "Session automatique en cours."
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ maintenant >= depart_prevu }}"
+        sequence:
+          - if:
+              - condition: state
+                entity_id: switch.tesla_exemple_charge
+                state: "off"
+            then:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.tesla_exemple_charge
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.tesla_session_auto
+      - conditions:
+          - condition: template
+            value_template: "{{ maintenant < depart_prevu }}"
+        sequence:
+          - if:
+              - condition: state
+                entity_id: switch.tesla_exemple_charge
+                state: "on"
+            then:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.tesla_exemple_charge
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.tesla_session_auto

@@ -1,0 +1,16 @@
+type: entities
+title: Tesla charging
+show_header_toggle: false
+entities:
+  - entity: sensor.tesla_exemple_batterie
+    name: Battery level
+  - entity: number.tesla_exemple_limite
+    name: Tesla charge limit
+  - entity: binary_sensor.tesla_exemple_cable
+    name: Plugged in
+  - entity: input_number.tesla_vitesse_points_heure
+    name: Estimated rate (points/h)
+  - entity: input_boolean.tesla_recharge_forcee
+    name: Forced charging (may cost more)
+  - entity: input_boolean.tesla_session_auto
+    name: Automatic session
