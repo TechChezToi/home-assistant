@@ -41,3 +41,19 @@ Chaîne indépendante, non affiliée à Home Assistant.
 [▶ Regarder la vidéo](https://youtu.be/asJ79pTK1pk) · [Guide complet, scripts YAML et 31 tests](02-recharge-tesla/README.md) · [Automatisation](02-recharge-tesla/01-automatisation-recharge.yaml) · [Carte de charge forcée](02-recharge-tesla/02-carte-dashboard.yaml)
 
 Les horaires sont personnalisables. Testé avec Home Assistant Core et des commandes simulées, sans véhicule réel.
+
+## Autres guides — Tech Chez Toi (FR)
+
+- [05 — Tableau de bord mural : tablette, Kiosk Satellite et cartes Home Assistant](05-tableau-mural/README.md)
+
+## HomeTech Unpacked — English guides (EN)
+
+English-language companion resources for the separate [HomeTech Unpacked channel](https://www.youtube.com/@HomeTechUnpacked). Choose the guide matching your language, hardware and Home Assistant configuration.
+
+- [01 — Morning briefing](en/01-morning-briefing/README.md)
+- [02 — Smart Tesla charging](en/02-smart-tesla-charging/README.md)
+- [03 — Dashboard overview](en/03-dashboard-overview/README.md)
+- [04 — Floor lighting](en/04-floor-lighting/README.md)
+- [11 — Music Assistant](en/11-music-assistant/README.md)
+
+The guides use reusable examples; follow the requirements and verification steps in each README before adapting them to your home.
