@@ -1,0 +1,184 @@
+input_boolean:
+  lumiere_salon:
+    name: Lumière salon
+    initial: true
+  lumiere_cuisine:
+    name: Lumière cuisine
+    initial: false
+  lumiere_chambre:
+    name: Lumière chambre
+    initial: false
+  lumiere_bureau:
+    name: Lumière bureau
+    initial: true
+  frigo:
+    name: Frigo
+    initial: false
+  fenetre_salon:
+    name: Fenetre salon
+    initial: false
+  fenetre_bureau:
+    name: Fenetre bureau
+    initial: false
+  fenetre_chambre:
+    name: Fenetre chambre
+    initial: false
+  fenetre_bureau_indisponible:
+    name: Fenetre bureau indisponible
+    initial: false
+  mouvement_salon:
+    name: Mouvement salon
+    initial: true
+  mouvement_cuisine:
+    name: Mouvement cuisine
+    initial: false
+  mouvement_bureau:
+    name: Mouvement bureau
+    initial: false
+input_number:
+  luminosite_salon:
+    name: Luminosité salon
+    min: 0
+    max: 255
+    step: 1
+    initial: 160
+template:
+- sensor:
+  - name: temperature moyenne demo
+    unique_id: fixture_temperature_moyenne
+    state: '20.5'
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: temperature salon demo
+    unique_id: fixture_temperature_salon
+    state: '21'
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: temperature cuisine demo
+    unique_id: fixture_temperature_cuisine
+    state: '20'
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: temperature chambre demo
+    unique_id: fixture_temperature_chambre
+    state: '19.5'
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: temperature bureau demo
+    unique_id: fixture_temperature_bureau
+    state: '20.7'
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: °C
+  - name: puissance demo
+    unique_id: fixture_puissance
+    state: '520'
+    device_class: power
+    state_class: measurement
+    unit_of_measurement: W
+  - name: batterie voiture demo
+    unique_id: fixture_batterie_voiture
+    state: '74'
+    device_class: battery
+    state_class: measurement
+    unit_of_measurement: '%'
+- binary_sensor:
+  - name: frigo demo
+    unique_id: fixture_frigo
+    device_class: opening
+    state: '{{ is_state(''input_boolean.frigo'',''on'') }}'
+  - name: fenetre salon demo
+    unique_id: fixture_fenetre_salon
+    device_class: opening
+    state: '{{ is_state(''input_boolean.fenetre_salon'',''on'') }}'
+  - name: fenetre bureau demo
+    unique_id: fixture_fenetre_bureau
+    device_class: opening
+    state: '{{ is_state(''input_boolean.fenetre_bureau'',''on'') }}'
+    availability: '{{ is_state(''input_boolean.fenetre_bureau_indisponible'',''off'')
+      }}'
+  - name: fenetre chambre demo
+    unique_id: fixture_fenetre_chambre
+    device_class: opening
+    state: '{{ is_state(''input_boolean.fenetre_chambre'',''on'') }}'
+  - name: mouvement salon demo
+    unique_id: fixture_mouvement_salon
+    device_class: motion
+    state: '{{ is_state(''input_boolean.mouvement_salon'',''on'') }}'
+  - name: mouvement cuisine demo
+    unique_id: fixture_mouvement_cuisine
+    device_class: motion
+    state: '{{ is_state(''input_boolean.mouvement_cuisine'',''on'') }}'
+  - name: mouvement bureau demo
+    unique_id: fixture_mouvement_bureau
+    device_class: motion
+    state: '{{ is_state(''input_boolean.mouvement_bureau'',''on'') }}'
+- light:
+  - name: salon demo
+    unique_id: fixture_light_salon
+    state: '{{ is_state(''input_boolean.lumiere_salon'',''on'') }}'
+    turn_on:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lumiere_salon
+    turn_off:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lumiere_salon
+    level: '{{ states(''input_number.luminosite_salon'')|int(0) }}'
+    set_level:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.luminosite_salon
+      data:
+        value: '{{ brightness }}'
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lumiere_salon
+  - name: cuisine demo
+    unique_id: fixture_light_cuisine
+    state: '{{ is_state(''input_boolean.lumiere_cuisine'',''on'') }}'
+    turn_on:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lumiere_cuisine
+    turn_off:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lumiere_cuisine
+  - name: chambre demo
+    unique_id: fixture_light_chambre
+    state: '{{ is_state(''input_boolean.lumiere_chambre'',''on'') }}'
+    turn_on:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lumiere_chambre
+    turn_off:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lumiere_chambre
+  - name: bureau demo
+    unique_id: fixture_light_bureau
+    state: '{{ is_state(''input_boolean.lumiere_bureau'',''on'') }}'
+    turn_on:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lumiere_bureau
+    turn_off:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lumiere_bureau
+- weather:
+  - name: Maison Demo
+    unique_id: fixture_weather
+    temperature_unit: °C
+    condition_template: partlycloudy
+    temperature_template: '8.5'
+    forecast_daily_template: '{% set ns = namespace(out=[]) %}{% for i in range(5)
+      %}{% set ns.out=ns.out+[{''datetime'':(now()+timedelta(days=i)).replace(hour=12,minute=0,second=0,microsecond=0).isoformat(),''condition'':''partlycloudy'',''temperature'':10+i,''templow'':4+i}]
+      %}{% endfor %}{{ ns.out }}'
+    humidity_template: '55'

@@ -1,0 +1,24 @@
+# Paste in the Home Assistant Script YAML editor; not in configuration.yaml.
+# Replace BOTH placeholders with an actual MA player and library/provider playlist URI.
+alias: Play office playlist
+mode: single
+variables:
+  office_player: media_player.office
+  playlist_uri: REPLACE_WITH_PLAYLIST_URI
+sequence:
+  - if:
+      - condition: template
+        value_template: >-
+          {{ playlist_uri == 'REPLACE_WITH_PLAYLIST_URI'
+             or states(office_player) in ['unknown', 'unavailable'] }}
+    then:
+      - stop: Set a valid Music Assistant player and playlist URI before playing
+        error: true
+  - action: music_assistant.play_media
+    target:
+      entity_id: "{{ office_player }}"
+    data:
+      media_id: "{{ playlist_uri }}"
+      media_type: playlist
+      enqueue: replace
+      # Optional: username: "Your Music Assistant username" (set if you need playlog attribution)

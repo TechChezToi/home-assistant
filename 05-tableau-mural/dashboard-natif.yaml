@@ -1,0 +1,160 @@
+# Variante 100 % cartes natives (pas de JS, ni HACS/Marketplace).
+# Créer le tableau de bord sous le chemin maison-demo-natif.
+title: Maison Démo Natif
+views:
+  - title: Accueil
+    path: accueil
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: À surveiller
+            visibility:
+              - condition: state
+                entity: binary_sensor.frigo_demo
+                state: 'on'
+          - type: tile
+            name: Réfrigérateur ouvert
+            entity: binary_sensor.frigo_demo
+            visibility:
+              - condition: state
+                entity: binary_sensor.frigo_demo
+                state: 'on'
+          - type: weather-forecast
+            entity: weather.maison_demo
+            forecast_type: daily
+          - type: heading
+            heading: Maison
+          - type: tile
+            entity: sensor.temperature_moyenne_demo
+            name: Chauffage
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.puissance_demo
+            name: Énergie
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.batterie_voiture_demo
+            name: Batterie véhicule
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Rez-de-chaussée
+            tap_action:
+              action: navigate
+              navigation_path: /maison-demo-natif/rdc
+          - type: tile
+            entity: light.salon_demo
+            name: Salon
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.cuisine_demo
+            name: Cuisine
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.temperature_salon_demo
+            name: Température salon
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.mouvement_salon_demo
+            name: Mouvement salon
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Étage
+            tap_action:
+              action: navigate
+              navigation_path: /maison-demo-natif/etage
+          - type: tile
+            entity: light.chambre_demo
+            name: Chambre
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.bureau_demo
+            name: Bureau
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.temperature_chambre_demo
+            name: Température chambre
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.fenetre_bureau_demo
+            name: Fenêtre bureau
+            grid_options:
+              columns: 6
+          - type: calendar
+            entities:
+              - calendar.maison_demo
+            initial_view: listWeek
+  - title: Rez-de-chaussée
+    path: rdc
+    subview: true
+    back_path: /maison-demo-natif/accueil
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Salon
+          - type: tile
+            entity: light.salon_demo
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: sensor.temperature_salon_demo
+          - type: tile
+            entity: binary_sensor.mouvement_salon_demo
+          - type: tile
+            entity: binary_sensor.fenetre_salon_demo
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cuisine
+          - type: tile
+            entity: light.cuisine_demo
+          - type: tile
+            entity: sensor.temperature_cuisine_demo
+          - type: tile
+            entity: binary_sensor.mouvement_cuisine_demo
+  - title: Étage
+    path: etage
+    subview: true
+    back_path: /maison-demo-natif/accueil
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Chambre
+          - type: tile
+            entity: light.chambre_demo
+          - type: tile
+            entity: sensor.temperature_chambre_demo
+          - type: tile
+            entity: binary_sensor.fenetre_chambre_demo
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bureau
+          - type: tile
+            entity: light.bureau_demo
+          - type: tile
+            entity: sensor.temperature_bureau_demo
+          - type: tile
+            entity: binary_sensor.mouvement_bureau_demo
+          - type: tile
+            entity: binary_sensor.fenetre_bureau_demo

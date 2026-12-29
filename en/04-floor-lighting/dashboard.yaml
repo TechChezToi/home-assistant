@@ -1,0 +1,179 @@
+title: Home
+views:
+- title: Home
+  path: home
+  icon: mdi:home
+  type: panel
+  cards:
+  - type: horizontal-stack
+    cards:
+    - type: picture-elements
+      image: /local/tct-house/unknown.png
+      elements:
+      - type: image
+        entity: sensor.tct_house_mask
+        image: /local/tct-house/unknown.png
+        state_image:
+          '0': /local/tct-house/house-0.png
+          '1': /local/tct-house/house-1.png
+          '2': /local/tct-house/house-2.png
+          '3': /local/tct-house/house-3.png
+          '4': /local/tct-house/house-4.png
+          '5': /local/tct-house/house-5.png
+          '6': /local/tct-house/house-6.png
+          '7': /local/tct-house/house-7.png
+          '8': /local/tct-house/house-8.png
+          '9': /local/tct-house/house-9.png
+          '10': /local/tct-house/house-10.png
+          '11': /local/tct-house/house-11.png
+          '12': /local/tct-house/house-12.png
+          '13': /local/tct-house/house-13.png
+          '14': /local/tct-house/house-14.png
+          '15': /local/tct-house/house-15.png
+          unknown: /local/tct-house/unknown.png
+          unavailable: /local/tct-house/unknown.png
+        style:
+          left: 50%
+          top: 50%
+          width: 100%
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+      - type: state-label
+        entity: sensor.tct_house_unknown
+        prefix: 'Unconfirmed: '
+        style:
+          left: 50%
+          top: 94%
+          background: rgba(18,23,36,.9)
+          color: '#f5c27b'
+          padding: 5px 10px
+          border-radius: 10px
+          font-size: 16px
+        tap_action:
+          action: none
+    - type: vertical-stack
+      cards:
+      - type: entities
+        title: Lighting by floor
+        show_header_toggle: false
+        entities:
+        - entity: sensor.tct_house_attic_on
+          name: Attic
+        - entity: sensor.tct_house_upstairs_on
+          name: Upstairs
+        - entity: sensor.tct_house_ground_on
+          name: Ground floor
+        - entity: sensor.tct_house_basement_on
+          name: Basement
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+        - type: button
+          name: Attic
+          icon: mdi:home-roof
+          tap_action:
+            action: navigate
+            navigation_path: /dashboard-house/attic
+        - type: button
+          name: Upstairs
+          icon: mdi:stairs
+          tap_action:
+            action: navigate
+            navigation_path: /dashboard-house/upstairs
+        - type: button
+          name: Ground floor
+          icon: mdi:home-floor-0
+          tap_action:
+            action: navigate
+            navigation_path: /dashboard-house/ground
+        - type: button
+          name: Basement
+          icon: mdi:home-floor-b
+          tap_action:
+            action: navigate
+            navigation_path: /dashboard-house/basement
+- title: Attic
+  path: attic
+  subview: true
+  cards:
+  - type: entities
+    title: Attic · Lights
+    show_header_toggle: false
+    entities:
+    - light.attic
+  - type: entities
+    title: Floor status
+    entities:
+    - sensor.tct_house_attic_on
+    - sensor.tct_house_attic_unknown
+  - type: button
+    name: Back to home
+    icon: mdi:arrow-left
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-house/home
+- title: Upstairs
+  path: upstairs
+  subview: true
+  cards:
+  - type: entities
+    title: Upstairs · Lights
+    show_header_toggle: false
+    entities:
+    - light.bedroom
+    - light.office
+  - type: entities
+    title: Floor status
+    entities:
+    - sensor.tct_house_upstairs_on
+    - sensor.tct_house_upstairs_unknown
+  - type: button
+    name: Back to home
+    icon: mdi:arrow-left
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-house/home
+- title: Ground floor
+  path: ground
+  subview: true
+  cards:
+  - type: entities
+    title: Ground floor · Lights
+    show_header_toggle: false
+    entities:
+    - light.living_room
+    - light.kitchen
+  - type: entities
+    title: Floor status
+    entities:
+    - sensor.tct_house_ground_on
+    - sensor.tct_house_ground_unknown
+  - type: button
+    name: Back to home
+    icon: mdi:arrow-left
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-house/home
+- title: Basement
+  path: basement
+  subview: true
+  cards:
+  - type: entities
+    title: Basement · Lights
+    show_header_toggle: false
+    entities:
+    - light.utility
+  - type: entities
+    title: Floor status
+    entities:
+    - sensor.tct_house_basement_on
+    - sensor.tct_house_basement_unknown
+  - type: button
+    name: Back to home
+    icon: mdi:arrow-left
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-house/home

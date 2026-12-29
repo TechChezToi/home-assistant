@@ -1,0 +1,48 @@
+# Copier dans l'éditeur de configuration brute du NOUVEAU tableau de bord.
+# Adapter toutes les entités via Outils de développement > États.
+# Ajouter d'abord la ressource /local/tech-chez-toi/tech-chez-toi-dashboard.js?v=1.0.0 (Module JavaScript).
+title: Maison Démo
+views:
+  - title: Maison
+    path: accueil
+    type: panel
+    cards:
+      - type: custom:tct-dashboard
+        weather: weather.maison_demo
+        heating: sensor.temperature_moyenne_demo
+        energy: sensor.puissance_demo
+        car: sensor.batterie_voiture_demo
+        calendar: calendar.maison_demo
+        music: media_player.salon_demo
+        alerts:
+          - entity: binary_sensor.frigo_demo
+            label: Porte du réfrigérateur
+          - entity: binary_sensor.fenetre_bureau_demo
+            label: Fenêtre du bureau
+        rooms:
+          - name: Salon
+            floor: Rez-de-chaussée
+            icon: sofa
+            light: light.salon_demo
+            temperature: sensor.temperature_salon_demo
+            motion: binary_sensor.mouvement_salon_demo
+            opening: binary_sensor.fenetre_salon_demo
+          - name: Cuisine
+            floor: Rez-de-chaussée
+            icon: bulb
+            light: light.cuisine_demo
+            temperature: sensor.temperature_cuisine_demo
+            motion: binary_sensor.mouvement_cuisine_demo
+          - name: Chambre
+            floor: Étage
+            icon: bed
+            light: light.chambre_demo
+            temperature: sensor.temperature_chambre_demo
+            opening: binary_sensor.fenetre_chambre_demo
+          - name: Bureau
+            floor: Étage
+            icon: desk
+            light: light.bureau_demo
+            temperature: sensor.temperature_bureau_demo
+            motion: binary_sensor.mouvement_bureau_demo
+            opening: binary_sensor.fenetre_bureau_demo

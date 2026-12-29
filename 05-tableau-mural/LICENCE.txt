@@ -1,0 +1,1 @@
+Les exemples de configuration, la carte originale, la démo et les scripts de test sont fournis pour apprendre, adapter et reproduire le tutoriel dans votre installation. Aucun logiciel tiers ni ses ressources ne sont inclus. La licence de Kiosk Satellite est définie par son propre projet. Le code est fourni tel quel, à tester sur votre instance avant mise en production.

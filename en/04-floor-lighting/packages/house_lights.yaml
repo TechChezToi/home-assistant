@@ -1,0 +1,107 @@
+template:
+- sensor:
+  - name: Home · Image
+    unique_id: tct_house_mask_v1
+    default_entity_id: sensor.tct_house_mask
+    state: |-
+      {% set floors = [["light.attic"], ["light.bedroom", "light.office"], ["light.living_room", "light.kitchen"], ["light.utility"]] %}
+      {% set ns = namespace(mask=0, weight=1) %}
+      {% for ids in floors %}
+        {% set level = namespace(lit=false) %}
+        {% for id in ids %}
+          {% if is_state(id, 'on') %}{% set level.lit = true %}{% endif %}
+        {% endfor %}
+        {% if level.lit %}{% set ns.mask = ns.mask + ns.weight %}{% endif %}
+        {% set ns.weight = ns.weight * 2 %}
+      {% endfor %}
+      {{ ns.mask }}
+  - name: Home · Unconfirmed lights
+    unique_id: tct_house_unknown_v1
+    default_entity_id: sensor.tct_house_unknown
+    state: |-
+      {% set ids = ["light.attic", "light.bedroom", "light.office", "light.living_room", "light.kitchen", "light.utility"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if states(id) not in ['on','off'] %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Attic · Lights on
+    unique_id: tct_house_attic_on_v1
+    default_entity_id: sensor.tct_house_attic_on
+    state: |-
+      {% set ids = ["light.attic"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if is_state(id, 'on') %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Attic · Unknown
+    unique_id: tct_house_attic_unknown_v1
+    default_entity_id: sensor.tct_house_attic_unknown
+    state: |-
+      {% set ids = ["light.attic"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if states(id) not in ['on','off'] %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Upstairs · Lights on
+    unique_id: tct_house_upstairs_on_v1
+    default_entity_id: sensor.tct_house_upstairs_on
+    state: |-
+      {% set ids = ["light.bedroom", "light.office"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if is_state(id, 'on') %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Upstairs · Unknown
+    unique_id: tct_house_upstairs_unknown_v1
+    default_entity_id: sensor.tct_house_upstairs_unknown
+    state: |-
+      {% set ids = ["light.bedroom", "light.office"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if states(id) not in ['on','off'] %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Ground floor · Lights on
+    unique_id: tct_house_ground_on_v1
+    default_entity_id: sensor.tct_house_ground_on
+    state: |-
+      {% set ids = ["light.living_room", "light.kitchen"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if is_state(id, 'on') %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Ground floor · Unknown
+    unique_id: tct_house_ground_unknown_v1
+    default_entity_id: sensor.tct_house_ground_unknown
+    state: |-
+      {% set ids = ["light.living_room", "light.kitchen"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if states(id) not in ['on','off'] %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Basement · Lights on
+    unique_id: tct_house_basement_on_v1
+    default_entity_id: sensor.tct_house_basement_on
+    state: |-
+      {% set ids = ["light.utility"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if is_state(id, 'on') %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}
+  - name: Basement · Unknown
+    unique_id: tct_house_basement_unknown_v1
+    default_entity_id: sensor.tct_house_basement_unknown
+    state: |-
+      {% set ids = ["light.utility"] %}
+      {% set n = namespace(value=0) %}
+      {% for id in ids %}
+        {% if states(id) not in ['on','off'] %}{% set n.value = n.value + 1 %}{% endif %}
+      {% endfor %}
+      {{ n.value }}

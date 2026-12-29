@@ -1,0 +1,9 @@
+# Paste as a manual card; replace both placeholder entity IDs.
+type: vertical-stack
+cards:
+  - type: media-control
+    entity: media_player.office
+    name: Office stereo
+  - type: media-control
+    entity: media_player.kitchen
+    name: Kitchen

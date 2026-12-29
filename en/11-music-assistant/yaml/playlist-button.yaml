@@ -1,0 +1,11 @@
+type: button
+name: Office playlist
+icon: mdi:playlist-play
+entity: script.play_office_playlist
+tap_action:
+  action: perform-action
+  perform_action: script.turn_on
+  target:
+    entity_id: script.play_office_playlist
+  confirmation:
+    text: Start the office playlist?
